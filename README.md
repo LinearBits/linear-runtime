@@ -19,13 +19,16 @@ npm ci
 npm run typecheck
 npm test
 npm run build
+npm run verify:package
 ```
 
 ## Source and release verification
 
 The [platform runtime](https://github.com/LinearBits/linear-bits-oss/tree/main/packages/anim-runtime) is the source of this package. Submit runtime changes there. The mirror rewrites `@linear-anim/runtime` to `@linearbits/runtime` for npm consumers.
 
-After building, run `npm pack --dry-run --workspace @linearbits/runtime` to check the files that would ship. Publishing to npm requires a separate maintainer release.
+After building, `npm run verify:package` packs the checkout, compares the bundled MIT license to the repository license, checks the declared source and declaration files, and imports each compiled entry point from the extracted package.
+
+Run `npm pack --ignore-scripts --workspace @linearbits/runtime` after verification to create a local release archive. Install that archive with `npm install ./linearbits-runtime-0.2.2.tgz` when testing this revision before it reaches the registry. Publishing to npm requires a separate maintainer release.
 
 ## License
 

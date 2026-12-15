@@ -16,7 +16,8 @@
   "scripts": {
     "typecheck": "npm run typecheck --workspaces",
     "test": "npm run test --workspaces",
-    "build": "npm run build --workspaces --if-present"
+    "build": "npm run build --workspaces --if-present",
+    "verify:package": "node scripts/verify-package.mjs"
   },
   "devDependencies": {
     "happy-dom": "^21.0.4"
