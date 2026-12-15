@@ -1,6 +1,10 @@
 # LinearBits Runtime
 
-The public animation runtime used by LinearBits course content.
+React components for playing back algorithm traces and visualizing data structures.
+
+[Try insertion sort](https://linearbits.github.io/linear-runtime-oss/) · [Download 0.2.2](https://github.com/LinearBits/linear-runtime-oss/releases/tag/release/2026-12-15-oss) · [Mobile preview](docs/insertion-sort-mobile.png)
+
+[![Insertion sort comparing 6 and 7 in a ten-value array](docs/insertion-sort.png)](https://linearbits.github.io/linear-runtime-oss/)
 
 | Package | Purpose |
 | --- | --- |
@@ -22,9 +26,13 @@ npm run build
 npm run verify:package
 ```
 
+## Run the example
+
+After building the runtime, run `node examples/sort/build.mjs` from this directory. Serve `examples/sort/dist` over HTTP. The [example](examples/sort/main.jsx) passes a snapshot of each step to `ArrayBars`. Use the arrows to inspect a swap or drag the slider to jump to any step.
+
 ## Source and release verification
 
-The [platform runtime](https://github.com/LinearBits/linear-bits-oss/tree/main/packages/anim-runtime) is the source of this package. Submit runtime changes there. The mirror rewrites `@linear-anim/runtime` to `@linearbits/runtime` for npm consumers.
+The [runtime source](packages/anim-runtime/src) mirrors the platform package. Report problems and propose changes in [Issues](https://github.com/LinearBits/linear-runtime-oss/issues). The mirror rewrites `@linear-anim/runtime` to `@linearbits/runtime` for npm consumers.
 
 After building, `npm run verify:package` packs the checkout, compares the bundled MIT license to the repository license, checks the declared source and declaration files, and imports each compiled entry point from the extracted package.
 
