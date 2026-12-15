@@ -2,13 +2,13 @@
 
 # LinearBits Runtime
 
-[Discussions](https://github.com/LinearBits/linear-runtime-oss/discussions) · [Contributing](CONTRIBUTING.md) · [Support](SUPPORT.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Security](SECURITY.md)
+[Discussions](https://github.com/LinearBits/linear-runtime/discussions) · [Contributing](CONTRIBUTING.md) · [Support](SUPPORT.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Security](SECURITY.md)
 
 React components for playing back algorithm traces and visualizing data structures.
 
-[Try insertion sort](https://linearbits.github.io/linear-runtime-oss/) · [Download 0.2.2](https://github.com/LinearBits/linear-runtime-oss/releases/tag/release/2026-12-15-oss) · [Mobile preview](docs/insertion-sort-mobile.png)
+[Try insertion sort](https://linearbits.github.io/linear-runtime/) · [Download 0.2.2](https://github.com/LinearBits/linear-runtime/releases/tag/release/2026-12-15-oss) · [Mobile preview](docs/insertion-sort-mobile.png)
 
-[![Insertion sort comparing 6 and 7 in a ten-value array](docs/insertion-sort.png)](https://linearbits.github.io/linear-runtime-oss/)
+[![Insertion sort comparing 6 and 7 in a ten-value array](docs/insertion-sort.png)](https://linearbits.github.io/linear-runtime/)
 
 | Package | Purpose |
 | --- | --- |
@@ -36,7 +36,7 @@ After building the runtime, run `node examples/sort/build.mjs` from this directo
 
 ## Source and release verification
 
-The [runtime source](packages/anim-runtime/src) mirrors the platform package. Report problems and propose changes in [Issues](https://github.com/LinearBits/linear-runtime-oss/issues). The mirror rewrites `@linear-anim/runtime` to `@linearbits/runtime` for npm consumers.
+The [runtime source](packages/anim-runtime/src) mirrors the platform package. Report problems and propose changes in [Issues](https://github.com/LinearBits/linear-runtime/issues). The mirror rewrites `@linear-anim/runtime` to `@linearbits/runtime` for npm consumers.
 
 After building, `npm run verify:package` packs the checkout, compares the bundled MIT license to the repository license, checks the declared source and declaration files, and imports each compiled entry point from the extracted package.
 

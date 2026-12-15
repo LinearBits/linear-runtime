@@ -4,7 +4,7 @@ about: Report a reproducible problem with a small example.
 labels: "bug, needs triage"
 ---
 
-Use [private reporting](https://github.com/LinearBits/linear-runtime-oss/security/advisories/new) for security issues. Remove secrets, private URLs and personal data before posting.
+Use [private reporting](https://github.com/LinearBits/linear-runtime/security/advisories/new) for security issues. Remove secrets, private URLs and personal data before posting.
 
 ### Which component, runtime version and trace step are involved?
 

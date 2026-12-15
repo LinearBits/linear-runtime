@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { ArrayBars } from '@linearbits/runtime';
 import './style.css';
 
-const source = 'https://github.com/LinearBits/linear-runtime-oss';
+const source = 'https://github.com/LinearBits/linear-runtime';
 const original = [7, 3, 9, 4, 11, 6, 2, 10, 5, 8];
 
 function insertionSort(input) {
