@@ -1,4 +1,8 @@
+<img align="right" src=".github/icon.svg" width="84" height="84" alt="A play button above a trace with four steps">
+
 # LinearBits Runtime
+
+[Discussions](https://github.com/LinearBits/linear-runtime-oss/discussions) · [Contributing](CONTRIBUTING.md) · [Support](SUPPORT.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Security](SECURITY.md)
 
 React components for playing back algorithm traces and visualizing data structures.
 
