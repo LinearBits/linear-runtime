@@ -4,7 +4,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/LinearBits/linear-runtime-oss.git"
+    "url": "https://github.com/LinearBits/linear-runtime.git"
   },
   "author": "Ahmed Abdelmaaboud",
   "workspaces": [
