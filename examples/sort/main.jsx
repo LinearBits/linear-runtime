@@ -31,6 +31,10 @@ function SortDemo() {
   const [playing, setPlaying] = useState(false);
   const last = frames.length - 1;
   const { values, prefix, current, message } = frames[position];
+  const barStates = values.map((_, index) =>
+    index === current ? 'pivot' : index < prefix ? 'sorted' : 'idle');
+  const stateLabels = { pivot: 'inserting', sorted: 'sorted', idle: 'unsorted' };
+  const chartLabel = values.map((value, index) => `${value} (${stateLabels[barStates[index]]})`).join(', ');
   useEffect(() => {
     if (!playing) return;
     if (position === last) { setPlaying(false); return; }
@@ -48,14 +52,16 @@ function SortDemo() {
       <p>Move each value left until it fits in the sorted section.</p>
       <section aria-label="Insertion sort player">
         <div className="legend"><span>Sorted</span><span>Inserting</span><span>Unsorted</span></div>
-        <ArrayBars values={values} max={12} height={252}
-          tone={i => i === current ? 'pivot' : i < prefix ? 'sorted' : 'idle'} />
+        <div role="img" aria-label={`Array values from left to right. ${chartLabel}`}>
+          <ArrayBars values={values} max={12} height={252} tone={index => barStates[index]} />
+        </div>
         <div className="message" role="status">{message}</div>
         <div className="controls">
           <button className="play" onClick={toggle}>{playing ? 'Pause' : position === last ? 'Replay' : 'Play'}</button>
           <button onClick={() => seek(position - 1)} disabled={!position} aria-label="Previous step">←</button>
           <button onClick={() => seek(position + 1)} disabled={position === last} aria-label="Next step">→</button>
-          <input aria-label="Step" type="range" min="0" max={last} value={position} onChange={e => seek(Number(e.target.value))} />
+          <input aria-label="Step" aria-valuetext={`Step ${position + 1} of ${frames.length}`}
+            type="range" min="0" max={last} value={position} onChange={e => seek(Number(e.target.value))} />
           <output>{position + 1} / {frames.length}</output>
         </div>
       </section>
