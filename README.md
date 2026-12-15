@@ -6,9 +6,9 @@
 
 React components for playing back algorithm traces and visualizing data structures.
 
-[Try insertion sort](https://linearbits.github.io/linear-runtime/) · [Download 0.2.2](https://github.com/LinearBits/linear-runtime/releases/tag/release/2026-12-15-oss) · [Mobile preview](docs/insertion-sort-mobile.png)
+[Try insertion sort](https://runtime.linearbits.com/) · [Download 0.2.2](https://github.com/LinearBits/linear-runtime/releases/tag/release/2026-12-15-oss) · [Mobile preview](docs/insertion-sort-mobile.png)
 
-[![Insertion sort comparing 6 and 7 in a ten-value array](docs/insertion-sort.png)](https://linearbits.github.io/linear-runtime/)
+[![Insertion sort comparing 6 and 7 in a ten-value array](docs/insertion-sort.png)](https://runtime.linearbits.com/)
 
 | Package | Purpose |
 | --- | --- |
