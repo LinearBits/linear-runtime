@@ -44,6 +44,6 @@ Run `npm pack --ignore-scripts --workspace @linearbits/runtime` after verificati
 
 ## License
 
-You can use the runtime in free and paid products, including proprietary plugins. Keep the [MIT copyright and permission notice](LICENSE) with copies or substantial portions. The SDK grant covers the SDK itself. Check the licenses of any host code, course material or artwork you bundle separately.
+You can use the runtime in free and paid products, including proprietary plugins. Keep the [MIT copyright and permission notice](LICENSE) with copies or substantial portions. Distribute the sorting example with its generated `licenses.txt`. Check the licenses of any separate SDK, host code, course material or artwork you bundle.
 
 See the [license map](LICENSE-MAP.md) for the boundary between the MIT runtime and explicitly marked premium add-ons. See [NOTICE](NOTICE), the [trademark policy](TRADEMARKS.md) and the [contributor agreement](CLA.md).

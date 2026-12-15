@@ -9,7 +9,7 @@ LinearBits claims the following as trademarks, whether or not they are registere
 ## Uses that need no permission
 
 - Refer to LinearBits and its products accurately, for example "works with Linear Pad" or "a fork of LinearBits ERP".
-- Keep the attribution notice the [NOTICE](NOTICE) file requires in a copy or modified version.
+- Reproduce the copyright and permission notice required by the [MIT License](LICENSE) in copies or substantial portions of the software.
 - Use the marks in unmodified copies of a LinearBits release that you redistribute.
 - Discuss, review, teach or report on LinearBits products.
 
