@@ -1,0 +1,33 @@
+:root { color:#152d30; background:#f7f6f1; font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; --green:#007865; --orange:#ff993b; --grey:#c9d9db; }
+body { padding:0 5vw; }
+header,footer,.legend,.controls { display:flex; align-items:center; }
+header,footer { justify-content:space-between; }
+header { padding:20px 0; border-bottom:1px solid #d1d9d6; }
+header i { color:var(--green); font-size:24px; letter-spacing:-3px; margin-right:8px; }
+header span,p,footer { color:#4d6365; }
+a { color:inherit; font-size:14px; text-underline-offset:4px; }
+main { max-width:840px; margin:clamp(28px,6vh,72px) auto 20px; }
+.kicker { font:600 12px monospace; color:var(--green); text-transform:uppercase; letter-spacing:1.6px; }
+h1 { font-size:clamp(38px,5.4vw,64px); line-height:1.1; letter-spacing:-.05em; margin:10px 0; }
+p { margin:0 0 28px; font-size:clamp(16px,1.8vw,19px); }
+section { border:1px solid #ccdad8; background:white; border-radius:18px; padding:clamp(14px,3vw,32px); box-shadow:0 4px 12px #163f3c06; }
+.legend { gap:clamp(10px,3vw,24px); font-size:13px; }
+.legend span::before { content:""; display:inline-block; width:10px; height:10px; border-radius:3px; background:var(--green); margin-right:6px; }
+.legend span:nth-child(2)::before { background:var(--orange); }
+.legend span:last-child::before { background:var(--grey); }
+.bars { display:flex; gap:min(1vw,12px); margin:16px 0 32px; background:repeating-linear-gradient(to top,#e7edeb 0 1px,transparent 1px 25%); }
+.bar-col { flex:1; display:flex; flex-direction:column; justify-content:flex-end; position:relative; }
+.bar { text-align:center; border-radius:6px 6px 0 0; background:var(--grey); }
+.bar-sorted { background:var(--green); color:white; }
+.bar-pivot { background:var(--orange); }
+.bar-val,.bar-idx,output { font:600 14px/2 monospace; }
+.bar-idx { position:absolute; top:100%; width:100%; text-align:center; color:#586769; font-size:12px; font-weight:400; }
+.message { padding:16px 0; border-bottom:1px solid #dde4e3; font-size:clamp(15px,1.7vw,18px); min-height:1.5em; }
+.controls { gap:8px; padding-top:20px; }
+button { height:44px; min-width:44px; border:1px solid #ccd8d5; background:white; border-radius:10px; color:inherit; font:600 18px sans-serif; cursor:pointer; }
+button:disabled { opacity:.4; cursor:default; }
+.play { background:#113d3b; color:white; padding:0 18px; font-size:15px; min-width:92px; }
+input { min-width:0; flex:1; margin:0 12px; cursor:pointer; accent-color:var(--green); }
+output { min-width:6ch; text-align:right; }
+footer { margin:18px 0; }
+@media(max-width:540px) { .controls{flex-wrap:wrap} input{order:5; flex:1 0 100%; margin:8px 0} output{margin-left:auto} .message{min-height:3em} .legend{font-size:12px} }

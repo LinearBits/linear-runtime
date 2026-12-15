@@ -1,0 +1,67 @@
+import React, { useEffect, useState } from 'react';
+import { createRoot } from 'react-dom/client';
+import { ArrayBars } from '@linearbits/runtime';
+import './style.css';
+
+const source = 'https://github.com/LinearBits/linear-runtime-oss';
+const original = [7, 3, 9, 4, 11, 6, 2, 10, 5, 8];
+
+function insertionSort(input) {
+  const a = [...input];
+  const steps = [];
+  const record = (prefix, current, message) => steps.push({ values: [...a], prefix, current, message });
+  record(1, 1, 'Start with one sorted value. Insert 3 into the sorted section.');
+  for (let i = 1; i < a.length; i++) {
+    let j = i;
+    while (j > 0 && a[j - 1] > a[j]) {
+      record(j, j, `${a[j]} is smaller than ${a[j - 1]}. Swap these neighbors.`);
+      [a[j], a[j - 1]] = [a[j - 1], a[j]];
+      j--;
+    }
+    record(i + 1, i + 1, i + 1 === a.length ? 'Every value is in order.' :
+      `The first ${i + 1} values are sorted. Insert ${a[i + 1]} next.`);
+  }
+  return steps;
+}
+
+const frames = insertionSort(original);
+
+function SortDemo() {
+  const [position, setPosition] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const last = frames.length - 1;
+  const { values, prefix, current, message } = frames[position];
+  useEffect(() => {
+    if (!playing) return;
+    if (position === last) { setPlaying(false); return; }
+    const id = setTimeout(() => setPosition(position + 1), 850);
+    return () => clearTimeout(id);
+  }, [playing, position, last]);
+  const seek = value => { setPlaying(false); setPosition(value); };
+  const toggle = () => { if (position === last) setPosition(0); setPlaying(!playing); };
+  return <>
+    <header><strong><i aria-hidden="true">∕∕</i> LinearBits <span>/ Runtime</span></strong>
+      <a href={source}>Source ↗</a></header>
+    <main>
+      <div className="kicker">Algorithm player</div>
+      <h1>Insertion sort</h1>
+      <p>Move each value left until it fits in the sorted section.</p>
+      <section aria-label="Insertion sort player">
+        <div className="legend"><span>Sorted</span><span>Inserting</span><span>Unsorted</span></div>
+        <ArrayBars values={values} max={12} height={252}
+          tone={i => i === current ? 'pivot' : i < prefix ? 'sorted' : 'idle'} />
+        <div className="message" role="status">{message}</div>
+        <div className="controls">
+          <button className="play" onClick={toggle}>{playing ? 'Pause' : position === last ? 'Replay' : 'Play'}</button>
+          <button onClick={() => seek(position - 1)} disabled={!position} aria-label="Previous step">←</button>
+          <button onClick={() => seek(position + 1)} disabled={position === last} aria-label="Next step">→</button>
+          <input aria-label="Step" type="range" min="0" max={last} value={position} onChange={e => seek(Number(e.target.value))} />
+          <output>{position + 1} / {frames.length}</output>
+        </div>
+      </section>
+      <footer><a href={source + '/tree/main/examples/sort'}>View the example</a><a href="./licenses.txt">Licenses</a></footer>
+    </main>
+  </>;
+}
+
+createRoot(document.getElementById('root')).render(<SortDemo />);
