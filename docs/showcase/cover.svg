@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="196" viewBox="0 0 1120 196" role="img" aria-label="Animation Runtime">
+  <title>Animation Runtime</title>
+  <defs>
+    <linearGradient id="paper"><stop stop-color="#0b1625"/><stop offset="1" stop-color="#122238"/></linearGradient>
+    <radialGradient id="light"><stop stop-color="#66e2ee" stop-opacity=".16"/><stop offset="1" stop-color="#66e2ee" stop-opacity="0"/></radialGradient>
+    <pattern id="points" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1.3" fill="#66e2ee" opacity=".32"/></pattern>
+  </defs>
+  <rect width="1120" height="196" rx="24" fill="url(#paper)"/>
+  <rect x="578" width="542" height="196" rx="24" fill="url(#light)"/>
+  <rect x="730" width="390" height="196" rx="24" fill="url(#points)"/>
+  <g transform="translate(40 38) scale(.9375)">
+  <defs>
+    <linearGradient id="sky" x2=".74" y2="1">
+      <stop stop-color="#343780"/><stop offset="1" stop-color="#161638"/>
+    </linearGradient>
+    <linearGradient id="a" x1=".2" y1="0" x2=".65" y2="1">
+      <stop stop-color="#babfff"/><stop offset="1" stop-color="#7168ff"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="124" height="124" rx="31" fill="url(#sky)" stroke="#babfff" stroke-width="2" stroke-opacity=".5"/>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <path d="M13 42V33Q13 13 34 13H55M73 115H94Q115 115 115 94V85" fill="none" stroke="#babfff" stroke-width="2" opacity=".25"/>
+    <rect x="25" y="29" width="12" height="43" rx="5" fill="#343780" stroke="#babfff" stroke-width="2"/><rect x="43" y="23" width="54" height="55" rx="16" fill="url(#a)"/><path d="M63 37L84 51L63 65Z" fill="#f7fcff"/><path d="M23 96H105" fill="none" stroke="#babfff" stroke-width="4"/><path d="M23 96H77" fill="none" stroke="#ffcf63" stroke-width="4"/><circle cx="23" cy="96" r="5" fill="#ffcf63"/><circle cx="50" cy="96" r="5" fill="#ffcf63"/><circle cx="77" cy="96" r="10" fill="#ffcf63" stroke="#161638" stroke-width="3"/><circle cx="105" cy="96" r="5" fill="#babfff"/><g transform="translate(106 25) scale(0.6)"><path d="M0-10Q1-1 10 0Q1 1 0 10Q-1 1-10 0Q-1-1 0-10Z" fill="#f7fcff"/></g>
+  </g>
+  </g>
+  <text x="193" y="65" fill="#66e2ee" font-family="Inter, -apple-system, BlinkMacSystemFont, Arial, sans-serif" font-weight="700" font-size="19" letter-spacing="3">LINEAR BITS   /   REACT</text>
+  <text x="190" y="138" fill="#f8fafc" font-family="Inter, -apple-system, BlinkMacSystemFont, Arial, sans-serif" font-weight="700" font-size="58" letter-spacing="-2.1">Animation Runtime</text>
+  <g transform="translate(843 15) scale(.855)" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="134" width="18" height="25" rx="4" fill="#66e2ee" stroke="none" stroke-width="2"/><rect x="40" y="115" width="18" height="44" rx="4" fill="#66e2ee" stroke="none" stroke-width="2"/><rect x="70" y="91" width="18" height="68" rx="4" fill="#66e2ee" stroke="none" stroke-width="2"/><rect x="100" y="71" width="18" height="88" rx="4" fill="#66e2ee" stroke="none" stroke-width="2"/><rect x="130" y="52" width="18" height="107" rx="4" fill="#66e2ee" stroke="none" stroke-width="2"/><rect x="160" y="107" width="18" height="52" rx="4" fill="#ffce76" stroke="none" stroke-width="2"/><rect x="190" y="31" width="18" height="128" rx="4" fill="#f6fbff" stroke="none" stroke-width="2"/><rect x="220" y="81" width="18" height="78" rx="4" fill="#f6fbff" stroke="none" stroke-width="2"/><path d="M169 94V28H75v37M63 53l12 12 12-12" fill="none" stroke="#ffce76" stroke-width="3" opacity="1"/><path d="M10 173h229" fill="none" stroke="#f6fbff" stroke-width="2" opacity="1"/></g>
+</svg>
