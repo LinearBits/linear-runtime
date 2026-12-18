@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+inheritance: false
+
+reviews:
+  high_level_summary: false
+  path_filters:
+    - '!**/node_modules/**'
+    - '!**/dist/**'
+    - '!package-lock.json'
+
+  path_instructions:
+    - path: 'packages/**'
+      instructions: |
+        Keep runtime packages tree-shakeable (accurate sideEffects), zero
+        hidden global state, explicit named exports, and passing verify:package.
