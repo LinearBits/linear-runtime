@@ -5,9 +5,13 @@ runs:
   steps:
     - run: npm ci
       shell: bash
+    - run: npm run arch
+      shell: bash
     - run: npm run typecheck
       shell: bash
     - run: npm test
       shell: bash
     - run: npm run build
+      shell: bash
+    - run: npm run verify:package
       shell: bash
