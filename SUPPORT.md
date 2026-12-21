@@ -2,6 +2,8 @@
 
 Which component, runtime version and trace step are involved? Ask in [Discussions](https://github.com/LinearBits/linear-runtime/discussions) for setup help, usage questions and early ideas.
 
+Check the [troubleshooting table](README.md#troubleshooting) and the [API reference](docs/API.md) first. They cover unstyled boards, traces that repeat the final values and import errors.
+
 ## Report a problem
 
 Search [existing issues](https://github.com/LinearBits/linear-runtime/issues) first. If the problem is new, [choose a report type](https://github.com/LinearBits/linear-runtime/issues/new/choose) and include the following.
