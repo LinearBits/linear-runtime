@@ -4,20 +4,21 @@ Thank you for helping improve `@linearbits/runtime`.
 
 ## How changes land
 
-`packages/` is mirrored from the main LinearBits platform repository. Pull requests and issues are welcome here; accepted package changes are applied upstream and arrive in the next sync (which also rewrites the internal package name to the `@linearbits` scope). Changes to root files (workflows, documentation, and the workspace `package.json`) live directly in this repository.
+`packages/` is mirrored from the [main LinearBits platform repository](https://github.com/LinearBits/linear-bits/tree/main/packages/anim-runtime). Pull requests and issues are welcome here; accepted package changes are applied upstream and arrive in the next sync (which also rewrites the internal package name to the `@linearbits` scope). Changes to root files (workflows, `docs/`, `examples/`, `scripts/` and the workspace `package.json`) live directly in this repository.
 
 ## Propose a change
 
 1. Fork the repository and branch from `main`.
 2. Install Node.js `24.19.0` (see `.nvmrc`) and run `npm ci`.
 3. Make focused, clean edits with tests covering any changed behavior.
-4. Verify everything passes cleanly:
+4. Run the same checks as CI:
 
 ```bash
-npm run typecheck
-npm test
-npm run build
+npm run check
+npm run verify:package
 ```
+
+`npm run check` covers import boundaries, document links, types, tests and the build. The [architecture guide](docs/ARCHITECTURE.md#verification) says what each check proves.
 
 5. Open a pull request describing what changed, why, and how it was tested.
 

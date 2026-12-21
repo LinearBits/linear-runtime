@@ -1,29 +1,38 @@
-# Documentation Index — `linear-runtime`
+# Documentation
 
-Canonical documentation map for the public `@linearbits/runtime` animation engine mirror (`packages/anim-runtime/`) and examples.
+Guides for `@linearbits/runtime`, the public mirror of the LinearBits animation runtime.
 
-## Core Guides
+## Guides
 
 | Concern | Document |
 | --- | --- |
-| Repository overview & usage guide | [README.md](../README.md) |
-| Agent & mirror sync contract | [AGENTS.md](../AGENTS.md) |
-| Runtime package README | [packages/anim-runtime/README.md](../packages/anim-runtime/README.md) |
-| Contributing guidelines | [CONTRIBUTING.md](../CONTRIBUTING.md) |
-| License mapping | [LICENSE-MAP.md](../LICENSE-MAP.md) |
-| Security policy | [SECURITY.md](../SECURITY.md) |
+| What the package does, install and first example | [README](../README.md) |
+| Exports, signatures, props, class names | [API reference](API.md) |
+| Trace model, entry points, boundaries, mirror, releases | [Architecture](ARCHITECTURE.md) |
+| What the npm package contains | [Package README](../packages/anim-runtime/README.md) |
+| What each check script does | [Scripts](../scripts/README.md) |
 
-## Verification Commands
+## Project
 
-Run `make help` from the repository root for all targets:
+| Concern | Document |
+| --- | --- |
+| Proposing a change | [Contributing](../CONTRIBUTING.md) |
+| Getting help | [Support](../SUPPORT.md) |
+| Reporting a vulnerability | [Security](../SECURITY.md) |
+| Rules for coding agents and the mirror | [AGENTS.md](../AGENTS.md) |
+| Which license covers what | [License map](../LICENSE-MAP.md) |
 
-- `make arch` — runtime dependency boundary, cycle detection, doc links, and file-size ratchet (`scripts/check-arch.mjs`)
-- `make typecheck` — TypeScript check for `@linearbits/runtime`
-- `make test` — Vitest unit test suite
-- `make build` / `make verify-package` — compile distribution output and validate tarball exports
-- `make check` — full gate (`arch`, `typecheck`, `test`, `build`)
+## Verification commands
 
-## Visual Assets
+Run `make help` from the repository root for all targets. Each one checks for the Node.js version in `.nvmrc`.
 
-- `docs/insertion-sort.png`, `docs/insertion-sort-mobile.png` — sorting example captures
-- `docs/showcase/` — repository showcase illustrations
+- `make arch`: dependency boundary, cycle detection, document links and file sizes (`scripts/check-arch.mjs`)
+- `make typecheck`: TypeScript check for `@linearbits/runtime`
+- `make test`: Vitest unit tests
+- `make build` and `make verify-package`: compile the package, then validate the packed archive
+- `make check`: `arch`, `typecheck`, `test` and `build`
+
+## Images
+
+- `docs/insertion-sort.png`, `docs/insertion-sort-mobile.png`: captures of the sorting example
+- `docs/showcase/`: illustrations used in the README
