@@ -10,7 +10,13 @@ function insertionSort(input) {
   const a = [...input];
   const steps = [];
   const record = (prefix, current, message) => steps.push({ values: [...a], prefix, current, message });
-  record(1, 1, 'Start with one sorted value. Insert 3 into the sorted section.');
+  record(
+    1,
+    1,
+    a.length > 1
+      ? `Start with one sorted value. Insert ${a[1]} into the sorted section.`
+      : 'Every value is in order.',
+  );
   for (let i = 1; i < a.length; i++) {
     let j = i;
     while (j > 0 && a[j - 1] > a[j]) {
@@ -42,7 +48,14 @@ function SortDemo() {
     return () => clearTimeout(id);
   }, [playing, position, last]);
   const seek = value => { setPlaying(false); setPosition(value); };
-  const toggle = () => { if (position === last) setPosition(0); setPlaying(!playing); };
+  const toggle = () => {
+    if (position === last) {
+      setPosition(0);
+      setPlaying(true);
+      return;
+    }
+    setPlaying((wasPlaying) => !wasPlaying);
+  };
   return <>
     <header>
       <strong>

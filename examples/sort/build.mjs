@@ -3,7 +3,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
-await build({ root, base: './', build: { emptyOutDir: false, license: { fileName: 'licenses.txt' } } });
+await build({ root, base: './', build: { emptyOutDir: true, license: { fileName: 'licenses.txt' } } });
 const output = root + 'dist/licenses.txt';
 const [runtime, vite, rolldown, dependencies] = await Promise.all([
   readFile(new URL('../../LICENSE', import.meta.url), 'utf8'),

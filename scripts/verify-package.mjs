@@ -25,7 +25,10 @@ try {
   for (const [name, entry] of Object.entries(manifest.exports)) {
     for (const condition of ['types', 'import', 'linearbits-source']) {
       const path = entry[condition];
-      assert.ok(path && files.has(path.slice(2)), `Missing ${condition} entry for ${name}`);
+      assert.ok(
+        typeof path === 'string' && path.startsWith('./') && files.has(path.slice(2)),
+        `Missing ${condition} entry for ${name}`,
+      );
     }
     await import(pathToFileURL(join(root, entry.import)));
   }
