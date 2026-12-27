@@ -1,10 +1,14 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const workspace = '@linearbits/runtime';
+if (!existsSync('packages/anim-runtime/dist')) {
+  console.error('packages/anim-runtime/dist is missing. Run `npm run build` first, from the repository root.');
+  process.exit(1);
+}
 const staging = mkdtempSync(join(process.cwd(), '.runtime-package-'));
 try {
   const [archive] = JSON.parse(execFileSync('npm', [

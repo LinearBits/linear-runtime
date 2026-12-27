@@ -76,8 +76,9 @@ There is no `require` condition. The archive contains `dist`, `src` without test
 
 - Files in `packages/anim-runtime/src` import only the packages above, `react/jsx-runtime`, `node:` modules or files inside the same `src`.
 - No import cycles in the package source, `scripts/` or `examples/`.
-- No production file over 600 lines, except the two listed with a ceiling in [`fileSizeRatchet.mjs`](../scripts/fileSizeRatchet.mjs). Their ceilings can go down but not up.
-- Every relative link in the README, `AGENTS.md`, `CONTRIBUTING.md` and `docs/` points at a file that exists.
+- No production file over 600 lines. [`fileSizeRatchet.mjs`](../scripts/fileSizeRatchet.mjs) can list an exception with a ceiling that goes down but not up; it lists none today.
+- Every relative import in `scripts/` and `examples/` points at a file that exists, as it must in the package source.
+- Every relative link in the root, `docs/`, `scripts/` and `packages/` Markdown points at a file and heading that exist.
 
 The runtime makes no network requests and stores nothing. It ships no stylesheet: boards emit class names and read CSS variables, and the host supplies the [styles](API.md#styling-the-boards). `GraphBoard` embeds only the rules for its own animations.
 

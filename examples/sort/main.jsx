@@ -81,11 +81,13 @@ function SortDemo() {
         <div role="img" aria-label={`Array values from left to right. ${chartLabel}`}>
           <ArrayBars values={values} max={12} height={252} tone={index => barStates[index]} />
         </div>
-        <div className="message" role="status">{message}</div>
+        {/* Played steps follow each other too quickly to read out; steps taken by hand are announced. */}
+        <div className="message" role="status" aria-live={playing ? 'off' : 'polite'}>{message}</div>
         <div className="controls">
           <button className="play" onClick={toggle}>{playing ? 'Pause' : position === last ? 'Replay' : 'Play'}</button>
-          <button onClick={() => seek(position - 1)} disabled={!position} aria-label="Previous step">←</button>
-          <button onClick={() => seek(position + 1)} disabled={position === last} aria-label="Next step">→</button>
+          {/* aria-disabled keeps keyboard focus on the button at the first and last step. */}
+          <button onClick={() => position && seek(position - 1)} aria-disabled={!position} aria-label="Previous step">←</button>
+          <button onClick={() => position < last && seek(position + 1)} aria-disabled={position === last} aria-label="Next step">→</button>
           <input aria-label="Step" aria-valuetext={`Step ${position + 1} of ${frames.length}`}
             type="range" min="0" max={last} value={position} onChange={e => seek(Number(e.target.value))} />
           <output>{position + 1} / {frames.length}</output>

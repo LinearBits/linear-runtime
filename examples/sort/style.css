@@ -195,11 +195,11 @@ button {
   cursor: pointer;
 }
 
-button:enabled:hover {
+button:not([aria-disabled="true"]):hover {
   background: var(--surface-hover);
 }
 
-button:disabled {
+button[aria-disabled="true"] {
   opacity: 0.4;
   cursor: default;
 }
@@ -213,7 +213,7 @@ button:disabled {
   font-size: 15px;
 }
 
-.play:enabled:hover {
+.play:hover {
   background: var(--accent-hover);
 }
 
