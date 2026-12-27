@@ -1,8 +1,13 @@
 import { build } from 'vite';
+import { spawnSync } from 'node:child_process';
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
+const git = (...args) => spawnSync('git', args, { cwd: root, encoding: 'utf8' });
+const status = git('status', '--porcelain');
+const head = git('rev-parse', '--verify', 'HEAD');
+const revision = status.status === 0 && !status.stdout && head.status === 0 ? head.stdout.trim() : 'local';
 await build({ root, base: './', build: { emptyOutDir: true, license: { fileName: 'licenses.txt' } } });
 const output = root + 'dist/licenses.txt';
 const [runtime, vite, rolldown, dependencies] = await Promise.all([
@@ -19,6 +24,8 @@ await writeFile(output, [
 
 const siteOrigin = (process.env.LINEAR_RUNTIME_PUBLIC_URL || 'https://runtime.linearbits.com').replace(/\/+$/, '');
 await Promise.all([
+  writeFile(root + 'dist/.nojekyll', ''),
+  writeFile(root + 'dist/revision.txt', `${revision}\n`),
   writeFile(
     root + 'dist/robots.txt',
     [
