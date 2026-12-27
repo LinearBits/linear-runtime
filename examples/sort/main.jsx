@@ -20,7 +20,7 @@ function insertionSort(input) {
   for (let i = 1; i < a.length; i++) {
     let j = i;
     while (j > 0 && a[j - 1] > a[j]) {
-      record(j, j, `${a[j]} is smaller than ${a[j - 1]}. Swap these neighbors.`);
+      record(i + 1, j, `${a[j]} is smaller than ${a[j - 1]}. Swap these neighbors.`);
       [a[j], a[j - 1]] = [a[j - 1], a[j]];
       j--;
     }
