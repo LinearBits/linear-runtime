@@ -1,9 +1,14 @@
 import { build } from 'vite';
 import { spawnSync } from 'node:child_process';
+import { existsSync } from 'node:fs';
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
+if (!existsSync(new URL('../../packages/anim-runtime/dist', import.meta.url))) {
+  console.error('The runtime is not built yet. Run `npm run build` at the repository root first.');
+  process.exit(1);
+}
 const git = (...args) => spawnSync('git', args, { cwd: root, encoding: 'utf8' });
 const status = git('status', '--porcelain');
 const head = git('rev-parse', '--verify', 'HEAD');
