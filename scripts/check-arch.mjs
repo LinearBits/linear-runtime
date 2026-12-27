@@ -4,7 +4,7 @@
  *  1. Runtime boundary: packages/anim-runtime/src/ only imports react, react-dom,
  *     react/jsx-runtime, lucide-react, or relative modules inside packages/anim-runtime/src/.
  *  2. Zero circular static ES imports across packages/anim-runtime/src/, scripts/, and examples/.
- *  3. Zero broken local Markdown links in README.md, AGENTS.md, CONTRIBUTING.md, docs/.
+ *  3. Zero broken local links and headings in the root, docs/, scripts/ and packages/ Markdown.
  *  4. Shrink-only production file-size ratchet (MAX_PRODUCTION_FILE_LINES = 600).
  *
  * Pass `--print-ratchet` to emit a tightened FILE_SIZE_RATCHET table.
@@ -105,7 +105,10 @@ for (const { abs, rel } of files) {
   for (const spec of extractImports(src)) {
     if (spec.startsWith('.')) {
       const resolved = resolveImport(abs, spec);
-      if (!resolved) continue;
+      if (!resolved) {
+        violations.push(`import: ${rel} imports missing file "${spec}"`);
+        continue;
+      }
       const targetRel = path.relative(ROOT_DIR, resolved).replace(/\\/g, '/');
       if (inRuntimeSrc && !targetRel.startsWith('packages/anim-runtime/src/')) {
         violations.push(`boundary: ${rel} escapes runtime src/ via "${spec}"`);
@@ -168,13 +171,30 @@ for (const rel of Object.keys(FILE_SIZE_RATCHET)) {
 }
 
 const mdFiles = [
-  'README.md',
-  'AGENTS.md',
-  'CONTRIBUTING.md',
-  ...walk(path.join(ROOT_DIR, 'docs'))
-    .filter((f) => f.endsWith('.md'))
-    .map((f) => path.relative(ROOT_DIR, f).replace(/\\/g, '/')),
-].filter((rel) => fs.existsSync(path.join(ROOT_DIR, rel)));
+  ...fs.readdirSync(ROOT_DIR).map((name) => path.join(ROOT_DIR, name)),
+  ...['docs', 'scripts', 'packages'].flatMap((dir) => walk(path.join(ROOT_DIR, dir))),
+]
+  .filter((f) => f.endsWith('.md'))
+  .map((f) => path.relative(ROOT_DIR, f).replace(/\\/g, '/'));
+
+/** GitHub's heading anchors, with -1, -2… for repeats. */
+function headingAnchors(file) {
+  const seen = new Map();
+  const text = fs.readFileSync(file, 'utf8').replace(/```[\s\S]*?```/g, '');
+  return new Set(
+    [...text.matchAll(/^#{1,6}\s+(.+?)\s*#*$/gm)].map(([, heading]) => {
+      const slug = heading
+        .replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1')
+        .toLowerCase()
+        .replace(/[^\p{L}\p{N}\- _]/gu, '')
+        .trim()
+        .replace(/ /g, '-');
+      const count = seen.get(slug) ?? 0;
+      seen.set(slug, count + 1);
+      return count ? `${slug}-${count}` : slug;
+    }),
+  );
+}
 
 for (const rel of mdFiles) {
   const abs = path.join(ROOT_DIR, rel);
@@ -183,12 +203,13 @@ for (const rel of mdFiles) {
   let m;
   while ((m = MD_LINK_RE.exec(text))) {
     const raw = m[1].trim().split(/\s+/)[0];
-    if (!raw || /^(https?:|mailto:|#)/.test(raw)) continue;
-    const clean = raw.split('#')[0].split('?')[0];
-    if (!clean) continue;
-    const target = path.resolve(path.dirname(abs), clean);
+    if (!raw || /^(https?:|mailto:)/.test(raw)) continue;
+    const [clean, anchor] = raw.split('#');
+    const target = clean ? path.resolve(path.dirname(abs), clean.split('?')[0]) : abs;
     if (!fs.existsSync(target)) {
       violations.push(`doc-link: ${rel} references missing path "${raw}"`);
+    } else if (anchor && target.endsWith('.md') && !headingAnchors(target).has(anchor)) {
+      violations.push(`doc-link: ${rel} references missing heading "${raw}"`);
     }
   }
 }
