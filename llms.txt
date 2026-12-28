@@ -1,0 +1,9 @@
+# LinearBits Runtime (@linearbits/runtime)
+
+> Deterministic React algorithm animation playback runtime, board renderer, and visual effects engine powering interactive algorithm walkthroughs in LinearBits.
+
+## Resources
+
+- [Insertion sort live demo](https://runtime.linearbits.com/): Interactive React playback demo with step, scrub, and state inspection.
+- [Source repository](https://github.com/LinearBits/linear-runtime): MIT-licensed package source and documentation.
+- [LinearBits Platform](https://linearbits.com/): Main coding interview preparation studio.
