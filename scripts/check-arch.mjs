@@ -12,6 +12,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { extractSpecifiers } from './vendor/moduleSpecifiers.mjs';
 import { FILE_SIZE_RATCHET, MAX_PRODUCTION_FILE_LINES } from './fileSizeRatchet.mjs';
 
 const SCRIPTS_DIR = path.dirname(fileURLToPath(import.meta.url));
@@ -28,8 +29,6 @@ const ALLOWED_RUNTIME_EXTERNALS = new Set([
   ...Object.keys(RUNTIME_PKG.peerDependencies ?? {}),
   'react/jsx-runtime',
 ]);
-const IMPORT_RE = /^\s*(?:import|export)\s+(?:type\s+)?(?:[\s\S]*?\s+from\s+)?['"]([^'"\n]+)['"]/gm;
-const DYNAMIC_IMPORT_RE = /\bimport\(\s*['"]([^'"\n]+)['"]\s*\)/g;
 const MD_LINK_RE = /\[[^\]]*\]\(([^)]+)\)/g;
 
 function walk(dir, out = []) {
@@ -63,25 +62,6 @@ function resolveImport(fromAbs, spec) {
   return null;
 }
 
-function stripComments(source) {
-  return source.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
-}
-
-function extractImports(source) {
-  const clean = stripComments(source);
-  const specs = [];
-  IMPORT_RE.lastIndex = 0;
-  let m;
-  while ((m = IMPORT_RE.exec(clean))) {
-    if (m[1]) specs.push(m[1]);
-  }
-  DYNAMIC_IMPORT_RE.lastIndex = 0;
-  while ((m = DYNAMIC_IMPORT_RE.exec(clean))) {
-    if (m[1]) specs.push(m[1]);
-  }
-  return specs;
-}
-
 const files = ['packages/anim-runtime/src', 'scripts', 'examples']
   .flatMap((dir) => walk(path.join(ROOT_DIR, dir)))
   .filter(
@@ -102,7 +82,7 @@ for (const { abs, rel } of files) {
   const deps = [];
   const inRuntimeSrc = rel.startsWith('packages/anim-runtime/src/');
 
-  for (const spec of extractImports(src)) {
+  for (const spec of extractSpecifiers(src, { includeRequire: true })) {
     if (spec.startsWith('.')) {
       const resolved = resolveImport(abs, spec);
       if (!resolved) {
