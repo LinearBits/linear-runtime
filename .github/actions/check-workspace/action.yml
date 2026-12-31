@@ -3,7 +3,7 @@ description: Install and verify the runtime workspace before accepting or publis
 runs:
   using: composite
   steps:
-    - run: npm ci
+    - run: npm ci --no-audit --no-fund
       shell: bash
     - run: npm run arch
       shell: bash
