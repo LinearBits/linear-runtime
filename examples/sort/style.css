@@ -1,14 +1,16 @@
 :root {
   color-scheme: light dark;
-  --canvas: light-dark(#fcfcfc, #171717);
-  --surface: light-dark(#ffffff, #1f1f1f);
-  --surface-hover: light-dark(#f3f3f3, #262626);
-  --border: light-dark(#e6e6e6, #2e2e2e);
-  --control-border: light-dark(#8a8a8a, #777777);
-  --text: light-dark(#171717, #f2f2f2);
-  --muted: light-dark(#525252, #b4b4b4);
-  --accent: light-dark(#06734d, #3ecf8e);
-  --accent-hover: light-dark(#055f3f, #65dda7);
+  --canvas: light-dark(#fdfdfd, #131413);
+  --surface: light-dark(#ffffff, #181a19);
+  --surface-hover: light-dark(#f3f3f3, #1e201f);
+  --border: light-dark(oklch(0.1 0 0 / 8.1%), oklch(0.95 0.0015 157.5 / 7.5%));
+  --control-border: light-dark(oklch(0.1 0 0 / 14.6%), oklch(0.95 0.0015 157.5 / 13.5%));
+  --text: light-dark(#030303, #edefee);
+  --muted: light-dark(#4b4b4b, #bcbdbc);
+  --accent: light-dark(#0e7e4e, #4acd8b);
+  --primary: light-dark(#0e7e4e, #006338);
+  --primary-hover: light-dark(#0a6a41, #076e43);
+  --primary-ink: light-dark(#ffffff, #edefee);
   --accent-ink: light-dark(#ffffff, #09271a);
   --pivot: light-dark(#f4ad58, #eeb276);
   --idle: light-dark(#888888, #696969);
@@ -191,11 +193,12 @@ button {
   background: var(--surface);
   color: inherit;
   font: inherit;
-  font-weight: 600;
+  font-weight: 500;
+  box-shadow: 0 1px 3px light-dark(rgb(0 0 0 / 4%), rgb(0 0 0 / 20%));
   cursor: pointer;
 }
 
-button:not([aria-disabled="true"]):hover {
+button:where(:not([aria-disabled="true"])):hover {
   background: var(--surface-hover);
 }
 
@@ -207,14 +210,14 @@ button[aria-disabled="true"] {
 .play {
   min-width: 92px;
   padding-inline: 18px;
-  border-color: var(--accent);
-  background: var(--accent);
-  color: var(--accent-ink);
+  border-color: transparent;
+  background: var(--primary);
+  color: var(--primary-ink);
   font-size: 15px;
 }
 
-.play:hover {
-  background: var(--accent-hover);
+.play:not([aria-disabled="true"]):hover {
+  background: var(--primary-hover);
 }
 
 input {
